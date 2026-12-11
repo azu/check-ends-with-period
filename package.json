@@ -51,9 +51,7 @@
     "test": "mocha",
     "clean": "git clean -fx module/ lib/"
   },
-  "dependencies": {
-    "emoji-regex": "^10.1.0"
-  },
+  "dependencies": {},
   "devDependencies": {
     "@types/mocha": "^10.0.1",
     "@types/node": "^18.11.18",
