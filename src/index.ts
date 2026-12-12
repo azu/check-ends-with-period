@@ -1,7 +1,5 @@
 // MIT © 2017 azu
-import emoji_regex from "emoji-regex";
-
-const emojiRegExp = emoji_regex();
+const emojiRegExp = /(?![#*0-9])\p{Emoji}/u;
 const exceptionMarkRegExp = /[!?！？)）」』]/;
 export type CheckEndsWithPeriodOptions = {
     periodMarks?: string[]

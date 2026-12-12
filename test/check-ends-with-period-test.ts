@@ -87,5 +87,14 @@ describe("check-ends-with-period", () => {
                 index: 4
             });
         });
+        it("allowEmoji:true and should return the same result on repeated calls", () => {
+            const results = [1, 2, 3].map(() => checkEndsWithPeriod("text❌", { allowEmoji: true }).valid);
+            assert.deepEqual(results, [true, true, true]);
+        });
+        it("allowEmoji:true and should not treat a trailing digit, # or * as emoji", () => {
+            for (const text of ["text1", "text#", "text*"]) {
+                assert.strictEqual(checkEndsWithPeriod(text, { allowEmoji: true }).valid, false, text);
+            }
+        });
     });
 });
