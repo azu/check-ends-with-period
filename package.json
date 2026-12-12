@@ -16,6 +16,9 @@
     "url": "https://github.com/azu/check-ends-with-period.git"
   },
   "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
   "author": "azu",
   "type": "module",
   "exports": {

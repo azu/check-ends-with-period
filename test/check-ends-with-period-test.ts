@@ -96,5 +96,22 @@ describe("check-ends-with-period", () => {
                 assert.strictEqual(checkEndsWithPeriod(text, { allowEmoji: true }).valid, false, text);
             }
         });
+        it("allowEmoji:true and should allow emoji sequences such as variation selector, keycap, skin tone, ZWJ and flag", () => {
+            for (const emoji of ["❤️", "1️⃣", "👍🏻", "👨‍👩‍👧", "🇯🇵"]) {
+                const result = checkEndsWithPeriod(`text${emoji}`, { allowEmoji: true });
+                assert.deepEqual(result, {
+                    valid: true,
+                    periodMark: emoji,
+                    index: 4
+                }, emoji);
+            }
+        });
+        it("allowEmoji:true and should allow a text-style emoji without variation selector", () => {
+            assert.deepEqual(checkEndsWithPeriod("text©", { allowEmoji: true }), {
+                valid: true,
+                periodMark: "©",
+                index: 4
+            });
+        });
     });
 });

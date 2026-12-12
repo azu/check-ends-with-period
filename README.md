@@ -4,6 +4,8 @@ Check the text is ends with period mark.
 
 ## Install
 
+Requires Node.js 20 or later.
+
 Install with [npm](https://www.npmjs.com/):
 
     npm install check-ends-with-period
@@ -77,6 +79,19 @@ checkEndsWithPeriod("text❌", {
 {
     valid: true,
     periodMark: "❌",
+    index: 4
+}
+*/
+
+// valid: emoji sequences such as "❤️" (with variation selector), "1️⃣", "👍🏻", "👨‍👩‍👧" and "🇯🇵"
+// periodMark is the whole emoji sequence, and index is the position where the sequence starts
+checkEndsWithPeriod("text❤️", {
+    allowEmoji: true
+});
+/*
+{
+    valid: true,
+    periodMark: "❤️",
     index: 4
 }
 */

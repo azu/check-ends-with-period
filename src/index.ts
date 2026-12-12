@@ -1,5 +1,8 @@
 // MIT © 2017 azu
-const emojiRegExp = /(?![#*0-9])\p{Emoji}/u;
+// Match an emoji at the end of text, including sequences such as "❤️" (with U+FE0F), "1️⃣", "👍🏻", "👨‍👩‍👧" and "🇯🇵".
+// RGI_Emoji requires the "v" flag (Node.js 20+). The second alternative keeps single text-style emoji such as "©" allowed.
+// Use the RegExp constructor because TypeScript 4.9 does not know the "v" flag.
+const emojiAtEndRegExp = new RegExp(String.raw`(?:\p{RGI_Emoji}|(?![#*0-9])\p{Emoji})$`, "v");
 const exceptionMarkRegExp = /[!?！？)）」』]/;
 export type CheckEndsWithPeriodOptions = {
     periodMarks?: string[]
@@ -54,12 +57,16 @@ export const checkEndsWithPeriod = function (lineText: string, {
         };
     }
     // allow emoji
-    if (allowEmoji && emojiRegExp.test(periodMark)) {
-        return {
-            valid: true,
-            periodMark,
-            index: lastCharacterIndex
-        };
+    if (allowEmoji) {
+        const emojiMatch = lineText.match(emojiAtEndRegExp);
+        if (emojiMatch) {
+            const [emoji] = emojiMatch;
+            return {
+                valid: true,
+                periodMark: emoji,
+                index: characters.length - [...emoji].length
+            };
+        }
     }
     /**
      * @type {string|undefined}
