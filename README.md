@@ -112,9 +112,9 @@ See [Releases page](https://github.com/azu/check-ends-with-period/releases).
 
 ## Running tests
 
-Install devDependencies and Run `npm test`:
+Install devDependencies and Run `pnpm test`:
 
-    npm i -d && npm test
+    pnpm install && pnpm test
 
 ## Contributing
 
