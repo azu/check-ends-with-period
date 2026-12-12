@@ -1,5 +1,5 @@
 import assert from "node:assert";
-import { checkEndsWithPeriod } from "../src/index.js";
+import { checkEndsWithPeriod } from "../src/index.ts";
 describe("check-ends-with-period", () => {
     context("when period is end", () => {
         it("should return valid:true result", () => {
