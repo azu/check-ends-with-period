@@ -17,42 +17,32 @@
   },
   "license": "MIT",
   "engines": {
-    "node": ">=20"
+    "node": ">=20.19.0"
   },
   "author": "azu",
   "type": "module",
   "exports": {
     "./package.json": "./package.json",
     ".": {
-      "import": {
-        "types": "./module/index.d.ts",
-        "default": "./module/index.js"
-      },
-      "require": {
-        "types": "./lib/index.d.ts",
-        "default": "./lib/index.js"
-      },
-      "default": "./lib/index.js"
+      "types": "./module/index.d.ts",
+      "default": "./module/index.js"
     }
   },
-  "main": "./lib/index.js",
-  "module": "./module/index.js",
+  "main": "./module/index.js",
   "types": "./module/index.d.ts",
   "directories": {
     "test": "test"
   },
   "files": [
-    "bin/",
-    "lib/",
     "module/",
     "src/"
   ],
   "scripts": {
-    "build": "tsc -p . && tsc -p ./tsconfig.cjs.json && node -e \"require('fs').writeFileSync('lib/package.json', JSON.stringify({type: 'commonjs'}) + '\\\\n')\"",
+    "build": "tsc -p .",
     "watch": "tsc -p . --watch",
     "prepublishOnly": "npm run build",
     "test": "mocha",
-    "clean": "git clean -fx module/ lib/"
+    "clean": "git clean -fx module/"
   },
   "dependencies": {},
   "devDependencies": {

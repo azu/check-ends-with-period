@@ -4,7 +4,12 @@ Check the text is ends with period mark.
 
 ## Install
 
-Requires Node.js 20 or later.
+Requires Node.js 20.19.0 or later.
+This package is ESM only. CommonJS can load it with `require()` on Node.js 20.19.0+ and 22.12.0+ ([require(esm)](https://nodejs.org/api/modules.html#loading-ecmascript-modules-using-require)):
+
+```js
+const { checkEndsWithPeriod } = require("check-ends-with-period");
+```
 
 Install with [npm](https://www.npmjs.com/):
 
@@ -41,7 +46,7 @@ const checkEndsWithPeriod = function(lineText, {
 ## Example
 
 ```js
-const checkEndsWithPeriod = require("check-ends-with-period");
+import { checkEndsWithPeriod } from "check-ends-with-period";
 // valid: periodMark
 checkEndsWithPeriod("text.", {
     periodMarks: ["."]
