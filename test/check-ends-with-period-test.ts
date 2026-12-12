@@ -9,7 +9,8 @@ describe("check-ends-with-period", () => {
             assert.deepEqual(result, {
                 valid: true,
                 periodMark: ".",
-                index: 4
+                index: 4,
+                range: [4, 5]
             });
         });
         it("multiple marks should return valid:true result", () => {
@@ -19,8 +20,17 @@ describe("check-ends-with-period", () => {
             assert.deepEqual(result, {
                 valid: true,
                 periodMark: "。",
-                index: 4
+                index: 4,
+                range: [4, 5]
             });
+        });
+    });
+    context("range", () => {
+        it("should be usable with String#slice even if the text has surrogate pairs", () => {
+            const text = "😀テキスト。";
+            const result = checkEndsWithPeriod(text);
+            assert.deepEqual(result.range, [6, 7]);
+            assert.strictEqual(text.slice(...result.range), "。");
         });
     });
     context("whitespace", () => {
@@ -29,7 +39,8 @@ describe("check-ends-with-period", () => {
             assert.deepEqual(result, {
                 valid: false,
                 periodMark: "   ",
-                index: 4
+                index: 4,
+                range: [4, 7]
             });
         });
     });
@@ -39,7 +50,8 @@ describe("check-ends-with-period", () => {
             assert.deepEqual(result, {
                 valid: false,
                 periodMark: "t",
-                index: 3
+                index: 3,
+                range: [3, 4]
             });
         });
     });
@@ -52,7 +64,8 @@ describe("check-ends-with-period", () => {
             assert.deepEqual(result, {
                 valid: true,
                 periodMark: "!",
-                index: 4
+                index: 4,
+                range: [4, 5]
             });
         });
         it("allowExceptionMark:false and should return valid:false result", () => {
@@ -62,7 +75,8 @@ describe("check-ends-with-period", () => {
             assert.deepEqual(result, {
                 valid: false,
                 periodMark: "!",
-                index: 4
+                index: 4,
+                range: [4, 5]
             });
         });
     });
@@ -74,7 +88,8 @@ describe("check-ends-with-period", () => {
             assert.deepEqual(result, {
                 valid: true,
                 periodMark: "❌",
-                index: 4
+                index: 4,
+                range: [4, 5]
             });
         });
         it("allowEmoji:false and should return valid:false result", () => {
@@ -84,7 +99,8 @@ describe("check-ends-with-period", () => {
             assert.deepEqual(result, {
                 valid: false,
                 periodMark: "❌",
-                index: 4
+                index: 4,
+                range: [4, 5]
             });
         });
         it("allowEmoji:true and should return the same result on repeated calls", () => {
@@ -95,6 +111,36 @@ describe("check-ends-with-period", () => {
             for (const text of ["text1", "text#", "text*"]) {
                 assert.strictEqual(checkEndsWithPeriod(text, { allowEmoji: true }).valid, false, text);
             }
+        });
+        it("allowEmoji:true and should allow emoji sequences such as variation selector, keycap, skin tone, ZWJ and flag", () => {
+            for (const emoji of ["❤️", "1️⃣", "👍🏻", "👨‍👩‍👧", "🇯🇵"]) {
+                const result = checkEndsWithPeriod(`text${emoji}`, { allowEmoji: true });
+                assert.deepEqual(result, {
+                    valid: true,
+                    periodMark: emoji,
+                    index: 4,
+                    range: [4, 4 + emoji.length]
+                }, emoji);
+            }
+        });
+        it("allowEmoji:true and should return range in UTF-16 code units", () => {
+            const text = "text😀";
+            const result = checkEndsWithPeriod(text, { allowEmoji: true });
+            assert.deepEqual(result, {
+                valid: true,
+                periodMark: "😀",
+                index: 4,
+                range: [4, 6]
+            });
+            assert.strictEqual(text.slice(...result.range), "😀");
+        });
+        it("allowEmoji:true and should allow a text-style emoji without variation selector", () => {
+            assert.deepEqual(checkEndsWithPeriod("text©", { allowEmoji: true }), {
+                valid: true,
+                periodMark: "©",
+                index: 4,
+                range: [4, 5]
+            });
         });
     });
 });
