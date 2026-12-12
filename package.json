@@ -41,14 +41,12 @@
     "build": "tsc -p .",
     "watch": "tsc -p . --watch",
     "prepublishOnly": "npm run build",
-    "test": "mocha",
+    "test": "node --test test/check-ends-with-period-test.ts",
     "clean": "git clean -fx module/"
   },
   "dependencies": {},
   "devDependencies": {
-    "@types/mocha": "^10.0.10",
     "@types/node": "^26.6.12",
-    "mocha": "^12.0.3",
     "typescript": "^7.0.2"
   },
   "packageManager": "pnpm@12.29.0"
