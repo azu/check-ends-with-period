@@ -1,6 +1,6 @@
 {
   "name": "check-ends-with-period",
-  "version": "3.0.3",
+  "version": "4.0.0",
   "description": "Check the text is ends with period mark.",
   "keywords": [
     "text",
