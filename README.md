@@ -19,12 +19,15 @@ Install with [npm](https://www.npmjs.com/):
  * @param {string[]} [periodMarks]
  * @param {boolean} [allowExceptionMark] often used at end.
  * @param {boolean} [allowEmoji]
- * @returns {{valid: boolean, periodMark: string, index: number}}
+ * @returns {{valid: boolean, periodMark: string, index: number, range: [number, number]}}
  *
  * `index` is index value of last character.
  * If last character is a parts of periodMarks, `index` is the position of periodMark.
  * If last character is not a parts of periodMarks, `index` is the position of the last character.
  * If last character is white space, `index` is the position of starting of white space.
+ *
+ * `range` is [start, end) of periodMark in lineText, in UTF-16 code units.
+ * `lineText.slice(range[0], range[1])` is equal to periodMark.
  */
 const checkEndsWithPeriod = function(lineText, {
     periodMarks = ["。", "."],
@@ -47,7 +50,8 @@ checkEndsWithPeriod("text.", {
 {
     valid: true,
     periodMark: ".",
-    index: 4
+    index: 4,
+    range: [4, 5]
 }
 */
 
@@ -57,7 +61,8 @@ checkEndsWithPeriod("text");
 {
     valid: false,
     periodMark: "t",
-    index: 3
+    index: 3,
+    range: [3, 4]
 }
 */
 
@@ -67,7 +72,8 @@ checkEndsWithPeriod("text   ");
 {
     valid: false,
     periodMark: "   ",
-    index: 4
+    index: 4,
+    range: [4, 7]
 }
 */
 
@@ -79,12 +85,13 @@ checkEndsWithPeriod("text❌", {
 {
     valid: true,
     periodMark: "❌",
-    index: 4
+    index: 4,
+    range: [4, 5]
 }
 */
 
 // valid: emoji sequences such as "❤️" (with variation selector), "1️⃣", "👍🏻", "👨‍👩‍👧" and "🇯🇵"
-// periodMark is the whole emoji sequence, and index is the position where the sequence starts
+// periodMark is the whole emoji sequence, and range covers the whole sequence
 checkEndsWithPeriod("text❤️", {
     allowEmoji: true
 });
@@ -92,7 +99,8 @@ checkEndsWithPeriod("text❤️", {
 {
     valid: true,
     periodMark: "❤️",
-    index: 4
+    index: 4,
+    range: [4, 6]
 }
 */
 ```
