@@ -1,7 +1,8 @@
 import assert from "node:assert";
-import { checkEndsWithPeriod } from "../src/index.js";
+import { describe, it } from "node:test";
+import { checkEndsWithPeriod } from "../src/index.ts";
 describe("check-ends-with-period", () => {
-    context("when period is end", () => {
+    describe("when period is end", () => {
         it("should return valid:true result", () => {
             const result = checkEndsWithPeriod("text.", {
                 periodMarks: ["."]
@@ -25,7 +26,7 @@ describe("check-ends-with-period", () => {
             });
         });
     });
-    context("range", () => {
+    describe("range", () => {
         it("should be usable with String#slice even if the text has surrogate pairs", () => {
             const text = "😀テキスト。";
             const result = checkEndsWithPeriod(text);
@@ -33,7 +34,7 @@ describe("check-ends-with-period", () => {
             assert.strictEqual(text.slice(...result.range), "。");
         });
     });
-    context("whitespace", () => {
+    describe("whitespace", () => {
         it("should return valid:false result when whitespace is end", () => {
             const result = checkEndsWithPeriod("text   ");
             assert.deepEqual(result, {
@@ -44,7 +45,7 @@ describe("check-ends-with-period", () => {
             });
         });
     });
-    context("when not allowed mark is end", () => {
+    describe("when not allowed mark is end", () => {
         it("should return valid:false result", () => {
             const result = checkEndsWithPeriod("text");
             assert.deepEqual(result, {
@@ -56,7 +57,7 @@ describe("check-ends-with-period", () => {
         });
     });
 
-    context("when exclamation mark is end", () => {
+    describe("when exclamation mark is end", () => {
         it("allowExceptionMark:true and should return valid:true result", () => {
             const result = checkEndsWithPeriod("text!", {
                 allowExceptionMark: true
@@ -80,7 +81,7 @@ describe("check-ends-with-period", () => {
             });
         });
     });
-    context("when emoji is end", () => {
+    describe("when emoji is end", () => {
         it("allowEmoji:true and should return valid:true result", () => {
             const result = checkEndsWithPeriod("text❌", {
                 allowEmoji: true

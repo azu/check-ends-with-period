@@ -17,51 +17,37 @@
   },
   "license": "MIT",
   "engines": {
-    "node": ">=20"
+    "node": ">=20.19.0"
   },
   "author": "azu",
   "type": "module",
   "exports": {
     "./package.json": "./package.json",
     ".": {
-      "import": {
-        "types": "./module/index.d.ts",
-        "default": "./module/index.js"
-      },
-      "require": {
-        "types": "./lib/index.d.ts",
-        "default": "./lib/index.js"
-      },
-      "default": "./lib/index.js"
+      "types": "./module/index.d.ts",
+      "default": "./module/index.js"
     }
   },
-  "main": "./lib/index.js",
-  "module": "./module/index.js",
+  "main": "./module/index.js",
   "types": "./module/index.d.ts",
   "directories": {
     "test": "test"
   },
   "files": [
-    "bin/",
-    "lib/",
     "module/",
     "src/"
   ],
   "scripts": {
-    "build": "tsc -p . && tsc -p ./tsconfig.cjs.json && tsconfig-to-dual-package",
+    "build": "tsc -p .",
     "watch": "tsc -p . --watch",
     "prepublishOnly": "npm run build",
-    "test": "mocha",
-    "clean": "git clean -fx module/ lib/"
+    "test": "node --test test/check-ends-with-period-test.ts",
+    "clean": "git clean -fx module/"
   },
   "dependencies": {},
   "devDependencies": {
-    "@types/mocha": "^10.0.1",
-    "@types/node": "^18.11.18",
-    "mocha": "^10.2.0",
-    "ts-node": "^10.9.1",
-    "tsconfig-to-dual-package": "^1.0.7",
-    "typescript": "^4.9.4"
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
   },
-  "packageManager": "yarn@1.22.19"
+  "packageManager": "pnpm@12.29.0"
 }
